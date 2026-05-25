@@ -1,0 +1,140 @@
+﻿<Page x:Class="KawaiiPOS.Category"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="إدارة الأصناف" 
+      Background="#FFF0F5" 
+      FlowDirection="RightToLeft">
+
+    <Border CornerRadius="20" Background="White" BorderBrush="#FFB6C1" BorderThickness="2" Margin="10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="120"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#FFB6C1" CornerRadius="18,18,0,0">
+                <Grid Margin="25,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,15,0">
+                            <TextBlock Text="🎀أقسام المنتجات" FontSize="28" FontWeight="SemiBold" Foreground="#212121"/>
+                            <TextBlock Text="تنظيم وترتيب أقسام متجرك اللطيف ✨" Foreground="#AD1457" FontSize="12" Opacity="0.8"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Button x:Name="btnAddCategory" Width="45" Height="45" Cursor="Hand" Click="Button_Click" Margin="0,0,15,0">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid x:Name="BtnRoot">
+                                        <Ellipse Stroke="#FFFFFF" StrokeThickness="2">
+                                            <Ellipse.Fill>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#80DEEA" Offset="0.0"/>
+                                                    <GradientStop Color="#00ACC1" Offset="1.0"/>
+                                                </LinearGradientBrush>
+                                            </Ellipse.Fill>
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect Color="#000000" BlurRadius="10" ShadowDepth="3" Opacity="0.3"/>
+                                            </Ellipse.Effect>
+                                        </Ellipse>
+                                        <TextBlock Text="+" Foreground="White" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,3"/>
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="BtnRoot" Property="Opacity" Value="0.8"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Background="White">
+                <Grid Margin="10">
+                    <DataGrid x:Name="dgCategory" AutoGenerateColumns="False" HeadersVisibility="Column"
+                              Background="Transparent" BorderThickness="0" RowHeight="45" IsReadOnly="True"
+                              GridLinesVisibility="All" 
+                              HorizontalGridLinesBrush="#FFB6C1" 
+                              VerticalGridLinesBrush="#FFB6C1">
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn Header="المعرف" Width="80" Binding="{Binding Id}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Foreground" Value="#AD1457"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="اسم القسم" Width="*" Binding="{Binding CategoryName}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTemplateColumn Header="الإجراءات" Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Button Click="btnEdit_Click" Margin="5,0" Width="30" Height="30" Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Grid>
+                                                            <Ellipse Fill="#FFD700"/>
+                                                            <TextBlock Text="📝" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button Click="btnDelete_Click" Margin="5,0" Width="30" Height="30" Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Grid>
+                                                            <Ellipse Fill="#FF6B6B"/>
+                                                            <TextBlock Text="✖" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                        </DataGrid.Columns>
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#FFE4F1"/>
+                                <Setter Property="Foreground" Value="#880E4F"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="Padding" Value="10"/>
+                                <Setter Property="BorderBrush" Value="#FFB6C1"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                    </DataGrid>
+
+                    <StackPanel x:Name="stkEmpty" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+                        <TextBlock Text="🎀" FontSize="60" HorizontalAlignment="Center"/>
+                        <TextBlock Text="لا توجد أقسام حالياً" FontSize="20" Foreground="#880E4F" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" Background="#FFB6C1" CornerRadius="0,0,18,18">
+                <TextBlock x:Name="txtStatus" Text="الحالة: متصل بنجاح 🌸" Foreground="#880E4F" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+    </Border>
+</Page>

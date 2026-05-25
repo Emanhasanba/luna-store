@@ -1,0 +1,55 @@
+﻿<Window x:Class="KawaiiPOS.Void"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="التحقق من الهوية" Height="320" Width="400" 
+        WindowStartupLocation="CenterScreen" Background="Transparent" 
+        AllowsTransparency="True" WindowStyle="None">
+
+    <Border CornerRadius="20" Background="White" BorderBrush="#F8BBD0" BorderThickness="3" Margin="5">
+        <Grid Margin="20">
+            <StackPanel>
+                <TextBlock Text="🌸 صلاحية المسؤول 🌸" FontSize="22" FontWeight="Bold" 
+                           Foreground="#D81B60" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <TextBlock Text="اسم المستخدم" Foreground="#C2185B" Margin="10,0" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                <Border CornerRadius="12" Background="#FFF9FB" BorderBrush="#F48FB1" BorderThickness="1.5" Margin="0,5,0,15">
+                    <TextBox x:Name="txtUsername" Height="40" Background="Transparent" BorderThickness="0" 
+                             Padding="10,5" VerticalContentAlignment="Center" FontSize="15" FlowDirection="RightToLeft"/>
+                </Border>
+
+                <TextBlock Text="كلمة المرور" Foreground="#C2185B" Margin="10,0" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                <Border CornerRadius="12" Background="#FFF9FB" BorderBrush="#F48FB1" BorderThickness="1.5" Margin="0,5,0,20">
+                    <PasswordBox x:Name="txtPassword" Height="40" Background="Transparent" BorderThickness="0" 
+                                 Padding="10,5" VerticalContentAlignment="Center" FontSize="15" FlowDirection="RightToLeft"/>
+                </Border>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btnClose" Content="إلغاء" Grid.Column="0" Height="42" 
+                            Background="White" Foreground="#EC407A" BorderBrush="#EC407A" 
+                            BorderThickness="1" Margin="0,0,10,0" Click="btnClose_Click" IsCancel="True">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="12"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button x:Name="btnLogin" Content="تأكيد الصلاحية ✨" Grid.Column="1" Height="42" 
+                            Background="#EC407A" Foreground="White" FontWeight="Bold" FontSize="16"
+                            Click="btnLogin_Click" IsDefault="True">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="12"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

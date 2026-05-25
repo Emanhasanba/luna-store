@@ -1,0 +1,118 @@
+﻿<Window x:Class="KawaiiPOS.Receipt"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Luna Receipt 🌸" Height="650" Width="1050"
+        WindowStartupLocation="CenterScreen" Background="Transparent" 
+        AllowsTransparency="True" WindowStyle="None" FlowDirection="RightToLeft">
+
+    <Border CornerRadius="30" Background="#FFF5F8" BorderBrush="#FFC1D6" BorderThickness="4" Margin="10">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,15" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+                <TextBlock Text="🌸 متجر لونا - فاتورة المبيعات 🌸" FontSize="26" FontWeight="Black" Foreground="#AD1457" HorizontalAlignment="Center"/>
+                <Separator Background="#FFC1D6" Margin="0,10" Height="2"/>
+            </StackPanel>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="320"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="White" CornerRadius="20" BorderBrush="#FFD1E3" BorderThickness="1" Margin="5">
+                    <DataGrid x:Name="dgReceiptItems" AutoGenerateColumns="False" 
+                              Background="Transparent" BorderThickness="0" CanUserAddRows="False"
+                              RowHeaderWidth="0" IsReadOnly="True" GridLinesVisibility="None" 
+                              FontSize="14" RowHeight="45">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المنتج 🎀" Binding="{Binding pdesc}" Width="*"/>
+                            <DataGridTextColumn Header="الكمية" Binding="{Binding clean_qty}" Width="60"/>
+
+                            <DataGridTextColumn Header="خصم %" Binding="{Binding clean_disc_percent}" Width="65"/>
+
+                            <DataGridTextColumn Header="ضريبة %" Binding="{Binding tax_percent_display}" Width="75">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="#78909C"/>
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="الإجمالي" Binding="{Binding clean_total}" Width="110">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Foreground" Value="#AD1457"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="10,0,5,0">
+                    <Border Background="#FFD1E3" CornerRadius="15" Padding="15" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock x:Name="lblStoreName" Text="اسم المتجر" FontSize="16" FontWeight="Bold" Foreground="#AD1457"/>
+                            <TextBlock x:Name="lblAddress" Text="العنوان" FontSize="11" Foreground="#666"/>
+                            <Separator Background="#FFF" Margin="0,8"/>
+                            <TextBlock x:Name="lblDateTime" Text="التاريخ والوقت" FontSize="11" FontWeight="Medium"/>
+                            <TextBlock Text="رقم العملية:" FontSize="10" Margin="0,5,0,0"/>
+                            <TextBlock x:Name="lblTransNo" Text="---" FontSize="14" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White" CornerRadius="20" Padding="15" BorderBrush="#FFC1D6" BorderThickness="2">
+                        <StackPanel>
+                            <DockPanel Margin="0,5">
+                                <TextBlock Text="المجموع" Foreground="Gray"/>
+                                <TextBlock x:Name="lblSubTotal" Text="0" HorizontalAlignment="Left" DockPanel.Dock="Left" FontWeight="Bold"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,5">
+                                <TextBlock Text="إجمالي الضريبة" Foreground="Gray"/>
+                                <TextBlock x:Name="lblTax" Text="0" HorizontalAlignment="Left" DockPanel.Dock="Left" FontWeight="Bold"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,5">
+                                <TextBlock Text="الخصم 💖" Foreground="#D81B60"/>
+                                <TextBlock x:Name="lblDiscount" Text="0" HorizontalAlignment="Left" DockPanel.Dock="Left" Foreground="#D81B60" FontWeight="Bold"/>
+                            </DockPanel>
+                            <Separator Background="#FFF0F5" Margin="0,10"/>
+                            <TextBlock Text="الصافي النهائي 👛" FontSize="16" FontWeight="Bold" Foreground="#AD1457" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="lblGrandTotal" Text="0" FontSize="36" FontWeight="Black" Foreground="#AD1457" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="0,15,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="كاشير: لونا ✨" x:Name="lblCashier" VerticalAlignment="Center" FontSize="14" FontWeight="Bold" Foreground="#AD1457"/>
+                <Button Grid.Column="1" Content="طباعة PDF 📄" Click="btnDownloadPDF_Click" Height="50" Margin="5" Background="#EC407A" Foreground="White" BorderThickness="0" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="15"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+                <Button Grid.Column="2" Content="إغلاق الشاشة" Click="btnClose_Click" Height="50" Margin="5" Background="#F48FB1" Foreground="White" BorderThickness="0" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="15"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

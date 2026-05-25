@@ -1,0 +1,31 @@
+﻿<Window x:Class="KawaiiPOS.Qty"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="تحديد الكمية ✨" Height="220" Width="350" 
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen">
+
+    <Border CornerRadius="20" Background="White" BorderBrush="#FFC1D6" BorderThickness="2">
+        <StackPanel Margin="20">
+            <DockPanel>
+                <TextBlock Text="كم قطعة؟ 🎀" FontSize="18" FontWeight="Bold" Foreground="#AD1457" VerticalAlignment="Center"/>
+                <Button x:Name="btnClose" Content="✕" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" Foreground="#FF69B4" FontSize="16" Click="btnClose_Click" Cursor="Hand"/>
+            </DockPanel>
+
+            <Separator Height="10" Background="Transparent"/>
+
+            <TextBox x:Name="txtQty" Height="60" FontSize="36" FontWeight="Bold" 
+                     TextAlignment="Center" VerticalContentAlignment="Center"
+                     BorderBrush="#FFC1D6" Padding="5" Text="1"
+                     KeyDown="txtQty_KeyDown" TextChanged="txtQty_TextChanged">
+                <TextBox.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="10"/>
+                    </Style>
+                </TextBox.Resources>
+            </TextBox>
+
+            <TextBlock Text="اضغطي Enter للتأكيد ✨" HorizontalAlignment="Center" Margin="0,10,0,0" Foreground="#FF69B4" FontSize="12"/>
+        </StackPanel>
+    </Border>
+</Window>

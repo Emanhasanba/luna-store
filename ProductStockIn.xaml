@@ -1,0 +1,126 @@
+﻿<Window x:Class="KawaiiPOS.ProductStockIn"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="اختيار الأصناف للمخزن ✨" Height="550" Width="850"
+        WindowStartupLocation="CenterScreen" Background="#FFF0F5" FlowDirection="RightToLeft">
+
+    <Window.Resources>
+        <Style x:Key="PinkKawaiiButton" TargetType="Button">
+            <Setter Property="Background" Value="#FF69B4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF1493"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PurpleKawaiiButton" TargetType="Button">
+            <Setter Property="Background" Value="#9370DB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#8A2BE2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#DB7093" CornerRadius="10" Padding="12" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🌸" FontSize="22" Margin="0,0,10,0"/>
+                <TextBlock Text="قائمة المنتجات المتوفرة" VerticalAlignment="Center" Foreground="White" FontSize="16" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="dgvProduct" Grid.Row="1" AutoGenerateColumns="False" 
+                  Background="White" BorderBrush="#FFB6C1" SelectionMode="Single" IsReadOnly="True"
+                  HeadersVisibility="Column" FontSize="14" AlternatingRowBackground="#FFF5F7" SelectionChanged="dgvProduct_SelectionChanged">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#FFB6C1"/>
+                    <Setter Property="Foreground" Value="#C71585"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="Padding" Value="8"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="م" Binding="{Binding No}" Width="40"/>
+                <DataGridTextColumn Header="كود المنتج" Binding="{Binding Pcode}" Width="150"/>
+                <DataGridTextColumn Header="اسم الصنف" Binding="{Binding Description}" Width="*"/>
+
+                <DataGridTemplateColumn Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="اختيار ✨" Click="btnSelect_Click" 
+                                    Style="{StaticResource PinkKawaiiButton}" Height="28" Margin="2"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Background="White" CornerRadius="15" Padding="15" Margin="0,15,0,0">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="12" Color="#FFC0CB" ShadowDepth="1" Opacity="0.6"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="0">
+                    <TextBlock Text="💖 ابحث هنا:" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#C71585" FontWeight="Bold"/>
+                    <TextBox x:Name="txtSearch" TextChanged="txtSearch_TextChanged" Width="300" Height="35" 
+                             VerticalContentAlignment="Center" BorderBrush="#FFB6C1" BorderThickness="2" Margin="0,0,20,0">
+                        <TextBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </TextBox.Resources>
+                    </TextBox>
+                </StackPanel>
+
+                <Button x:Name="btnClose" Click="btnClose_Click" Grid.Column="2" Content="إغلاق ❌" 
+                        Width="120" Height="35" 
+                        Style="{StaticResource PurpleKawaiiButton}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

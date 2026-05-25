@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_LastSelectedProfileId>C:\Users\التقني\source\repos\KawaiiPOS\KawaiiPOS\Properties\PublishProfiles\FolderProfile1.pubxml</_LastSelectedProfileId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="Adjustments.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AlertWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Barcode.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Brand.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="BrandModule.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="CancelOrder.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Cashier.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Category.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="CategoryModule .xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="ChangePassword.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="DailySale.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Dashboard.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Discount.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Login.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="LookUpProduct.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Product.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="ProductModule.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="ProductStockIn.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Qty.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Receip.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Record.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Settle.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="StockIn.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="StoreDetailxaml.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Supplier.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="SupplierModule.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Tax.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="UserAccount.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Void.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

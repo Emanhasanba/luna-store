@@ -1,0 +1,80 @@
+﻿<Window x:Class="KawaiiPOS.LookUpProduct"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🔍 محرك البحث عن الأصناف" Height="680" Width="1050"
+        WindowStartupLocation="CenterScreen" 
+        Background="#FFF9FA"
+        FlowDirection="RightToLeft">
+
+    <Window.Resources>
+        <Style x:Key="ModernCartButton" TargetType="Button">
+            <Setter Property="Background" Value="#FF6FB1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="12,5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" CornerRadius="15" Padding="20" Margin="0,0,0,15" BorderBrush="#FFD1DC" BorderThickness="1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🔍" FontSize="24" Margin="0,0,10,0"/>
+                    <TextBlock Text="بحث المنتجات" FontSize="20" FontWeight="Bold" Foreground="#880E4F"/>
+                </StackPanel>
+                <Border Background="#FFF0F5" CornerRadius="10" Height="45" Width="450" HorizontalAlignment="Left" BorderBrush="#FFB6C1" BorderThickness="1">
+                    <TextBox x:Name="txtSearch" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" Padding="15,0" TextChanged="txtSearch_TextChanged" FontSize="16"/>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="15" BorderBrush="#FFD1DC" BorderThickness="2" Padding="2">
+            <DataGrid x:Name="dgProduct" AutoGenerateColumns="False" HeadersVisibility="Column"
+                      Background="Transparent" BorderThickness="0" RowHeight="45" IsReadOnly="True"
+                      GridLinesVisibility="All" HorizontalGridLinesBrush="#FFD1DC" VerticalGridLinesBrush="#FFD1DC"
+                      MouseDoubleClick="dgProduct_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="م" Width="50" Binding="{Binding No}"/>
+                    <DataGridTextColumn Header="كود" Width="120" Binding="{Binding Pcode}" FontWeight="Bold"/>
+                    <DataGridTextColumn Header="الباركود" Width="140" Binding="{Binding Barcode}"/>
+                    <DataGridTextColumn Header="وصف الصنف" Width="*" Binding="{Binding Description}"/>
+                    <DataGridTextColumn Header="العلامة التجارية" Width="130" Binding="{Binding Brand}"/>
+
+                    <DataGridTextColumn Header="السعر" Width="110" 
+                                        Binding="{Binding Price, StringFormat={}{0:G29}}" 
+                                        Foreground="#2E7D32" FontWeight="Bold"/>
+
+                    <DataGridTemplateColumn Header="الإجراء" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="🛒 إضافة" Style="{StaticResource ModernCartButton}" Click="btnAddToCart_Click" Tag="{Binding}" Margin="4"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border Grid.Row="2" Background="#FF69B4" CornerRadius="10" Height="40" Margin="0,10,0,0" Padding="15,0">
+            <Grid>
+                <TextBlock x:Name="txtStatus" Text="نظام البحث جاهز ✨" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <TextBlock Text="ESC للإغلاق" Foreground="#F8BBD0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

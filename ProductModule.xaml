@@ -1,0 +1,219 @@
+﻿<Window x:Class="KawaiiPOS.ProductModule"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="تفاصيل المنتج" Height="500" Width="600"
+        WindowStartupLocation="CenterScreen" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent">
+
+    <Border Background="White" CornerRadius="25" BorderBrush="#FFB6C1" BorderThickness="2">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="15" Direction="0" RenderingBias="Quality" ShadowDepth="0" Opacity="0.2"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#FFF9C4" CornerRadius="23,23,0,0">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,20,0">
+                        <TextBlock Text="✨ تفاصيل المنتج الذكية" VerticalAlignment="Center" Foreground="#880E4F" FontWeight="Bold" FontSize="16"/>
+                    </StackPanel>
+                    <Button Content="✕" HorizontalAlignment="Left" Background="Transparent" BorderThickness="0" Foreground="#880E4F" FontSize="20" Margin="15,0" Cursor="Hand" Click="btnCancel_Click"/>
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="30,15" FlowDirection="RightToLeft">
+
+                    <Grid Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="كود المنتج" Foreground="#AD1457" Margin="5,0,0,5" FontSize="12" FontWeight="SemiBold"/>
+                            <Border Background="#FFF0F5" CornerRadius="10" Padding="5">
+                                <TextBox x:Name="txtPCode" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" Height="25"/>
+                            </Border>
+                        </StackPanel>
+                        
+
+                        <StackPanel Grid.Column="2" Margin="5">
+                            <StackPanel Orientation="Horizontal" Margin="5,0,0,5">
+                                <TextBlock Text="📏" FontSize="14" Margin="0,0,5,0"/>
+                                <TextBlock Text="الباركود الذكي" Foreground="#AD1457" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Border x:Name="BarcodeBorder" 
+            Background="#FFF0F5" 
+            CornerRadius="12" 
+            Padding="8,3" 
+            BorderBrush="#FFB6C1" 
+            BorderThickness="1.5">
+
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.1" Color="#AD1457"/>
+                                </Border.Effect>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBox x:Name="txtBarcode" 
+                     Grid.Column="0"
+                     BorderThickness="0" 
+                     Background="Transparent" 
+                     VerticalContentAlignment="Center" 
+                     Height="30"
+                     FontSize="14"
+                     FontWeight="Medium"
+                     Foreground="#880E4F"
+                     SelectionBrush="#FFB6C1"/>
+
+                                    <Button x:Name="btnGenBarcode" 
+                    Grid.Column="1"
+                    Content="🪄" 
+                    FontSize="18"
+                    Background="White" 
+                    Width="32" 
+                    Height="32"
+                    Margin="5,0,0,0"
+                    Cursor="Hand" 
+                    ToolTip="توليد باركود تلقائي"
+                    Click="btnGenerateBarcode_Click">
+
+                                        <Button.Resources>
+                                            <Style TargetType="Border">
+                                                <Setter Property="CornerRadius" Value="16"/>
+                                            </Style>
+                                        </Button.Resources>
+
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}" 
+                                            CornerRadius="10"
+                                            BorderBrush="#FFB6C1"
+                                            BorderThickness="1">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#FFD1DC"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                        
+                    </Grid>
+                    
+                    <TextBlock Text="وصف المنتج" Foreground="#AD1457" Margin="5,10,0,5" FontSize="12" FontWeight="SemiBold"/>
+                    <Border Background="#FFF0F5" CornerRadius="10" Padding="5">
+                        <TextBox x:Name="txtPDesc" BorderThickness="0" Background="Transparent" Height="30" VerticalContentAlignment="Center"/>
+                    </Border>
+
+                    <Grid Margin="0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="العلامة التجارية" Foreground="#AD1457" Margin="5,0,0,5" FontSize="12" FontWeight="SemiBold"/>
+                            <Border Background="#FFF0F5" CornerRadius="10" Padding="2">
+                                <ComboBox x:Name="cboBrand" BorderThickness="0" Background="Transparent" Height="30"/>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="التصنيف" Foreground="#AD1457" Margin="5,0,0,5" FontSize="12" FontWeight="SemiBold"/>
+                            <Border Background="#FFF0F5" CornerRadius="10" Padding="2">
+                                <ComboBox x:Name="cboCategory" BorderThickness="0" Background="Transparent" Height="30"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="السعر" Foreground="#AD1457" Margin="5,0,0,5" FontSize="12" FontWeight="SemiBold"/>
+                            <Border Background="#FFF0F5" CornerRadius="10" Padding="5">
+                                <TextBox x:Name="txtPrice" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" Height="25"/>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="حد الطلب" Foreground="#AD1457" Margin="5,0,0,5" FontSize="12" FontWeight="SemiBold"/>
+                            <Border Background="#FFF0F5" CornerRadius="12" BorderBrush="#FFB6C1" BorderThickness="1" Height="35">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="35"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="35"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="-" Background="#FF6B6B" Foreground="White" BorderThickness="0" Cursor="Hand" Click="btnMinus_Click"/>
+                                    <TextBlock x:Name="txtReorderDisplay" Grid.Column="1" Text="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" Foreground="#880E4F"/>
+                                    <Button Grid.Column="2" Content="+" Background="#880E4F" Foreground="White" BorderThickness="0" Cursor="Hand" Click="btnPlus_Click"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,30,0,10">
+                        <Button x:Name="btnSave" Content="حفظ 🌸" Width="110" Height="40" Margin="8" Background="#80DEEA" Foreground="White" FontWeight="Bold" Cursor="Hand" Click="btnSave_Click">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="20">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <Button x:Name="btnUpdate" Content="تحديث ✨" Width="110" Height="40" Margin="8" Background="#FFD700" Foreground="#880E4F" FontWeight="Bold" Cursor="Hand" Click="btnUpdate_Click">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="20">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <Button x:Name="btnCancel" Content="تراجع ↩️" Width="110" Height="40" Margin="8" Background="#F48FB1" Foreground="White" FontWeight="Bold" Cursor="Hand" Click="btnCancel_Click" IsCancel="True">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="20">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</Window>

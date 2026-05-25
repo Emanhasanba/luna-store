@@ -1,0 +1,64 @@
+﻿<Page x:Class="KawaiiPOS.StoreDetail"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      Title="إعدادات المتجر" Height="360" Width="510"
+      Background="Transparent" FlowDirection="RightToLeft">
+
+    <Grid Margin="15">
+        <Border CornerRadius="25" Background="White" BorderThickness="2" BorderBrush="#FFD1DC">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" Color="#FFB6C1" ShadowDepth="2" Opacity="0.5"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="75"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="#FFF0F5" CornerRadius="23,23,0,40">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="🏪" FontSize="24" Margin="10,0,0,0"/>
+                        <TextBlock Text="تفاصيل المتجر" FontSize="20" FontWeight="Bold" Foreground="#AD1457"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="40,25,40,0">
+                    <TextBlock Text="اسم المتجر :" Foreground="#C71585" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Border CornerRadius="12" BorderThickness="1" BorderBrush="#FFD1DC" Background="#FFFBFC" Padding="8" Margin="0,0,0,20">
+                        <TextBox x:Name="txtStoreName" BorderThickness="0" Background="Transparent" FontSize="14" VerticalContentAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Text="عنوان المتجر :" Foreground="#C71585" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Border CornerRadius="12" BorderThickness="1" BorderBrush="#FFD1DC" Background="#FFFBFC" Padding="8">
+                        <TextBox x:Name="txtAddress" BorderThickness="0" Background="Transparent" FontSize="14" Height="40" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="btnSave" Content="حفظ البيانات ✨" Width="130" Height="40" Margin="10,0"
+                            Background="#DB7093" Foreground="White" FontWeight="Bold" Click="btnSave_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="18"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button x:Name="btnCancel" Content="إلغاء" Width="100" Height="40" Margin="10,0"
+                            Background="#F5F5F5" Foreground="#777" Click="btnCancel_Click_1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="18"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,180 @@
+﻿<Window x:Class="KawaiiPOS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="نظام مبيعات لونا"
+        Height="850" Width="1300"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized" 
+        WindowStyle="None"
+        Background="#FDF2F7"
+        FlowDirection="RightToLeft">
+
+    <Window.Resources>
+        <Style x:Key="LunaButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FFB6C1"/>
+            <Setter Property="Foreground" Value="#880E4F"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="15"
+                                SnapsToDevicePixels="True">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="10" ShadowDepth="1" Opacity="0.1" Color="#AD1457"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FFF59D"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.96" ScaleY="0.96"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Expander">
+            <Setter Property="Foreground" Value="#880E4F"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Margin="15" CornerRadius="35">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FFFFE4F1" Offset="0"/>
+                    <GradientStop Color="#FFFFD1E8" Offset="0.5"/>
+                    <GradientStop Color="#FFF0F9F9" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="30" Color="#FFB6C1" Opacity="0.3"/>
+            </Border.Effect>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="15,0">
+                    <StackPanel Margin="0,30,0,20" HorizontalAlignment="Center">
+                        <Grid>
+                            <Ellipse Width="95" Height="95" Fill="White" Opacity="0.6"/>
+                            <Ellipse Width="80" Height="80">
+                                <Ellipse.Fill>
+                                    <ImageBrush ImageSource="https://png.pngtree.com/recommend-works/png-clipart/20251024/ourlarge/pngtree-female-profile-avatar-with-short-hair-png-image_17818404.webp" Stretch="UniformToFill"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                        </Grid>
+
+                        <TextBlock x:Name="lblName" Text="لونا" FontSize="22" FontWeight="Bold" Foreground="#880E4F" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                        <TextBlock x:Name="lblUsername" Text="اسم المستخدم" FontSize="14" Foreground="#FF69B4" HorizontalAlignment="Center"/>
+                        <TextBlock Text="مديرة النظام" FontSize="11" Foreground="#AD1457" HorizontalAlignment="Center" FontStyle="Italic"/>
+                        <Separator Background="#FFB6C1" Margin="0,20" Width="180" Opacity="0.5"/>
+                    </StackPanel>
+                    <Button Content=" الرئيسية 🏠" Style="{StaticResource LunaButtonStyle}" Click="Dashboard_Click"/>
+
+                    <Expander Header="المنتجات 📦 ">
+                        <StackPanel Margin="10,5,0,5">
+                            <Button x:Name="btnOpenBrand" Content=" العلامة التجارية" Style="{StaticResource LunaButtonStyle}" Click="btnOpenBrand_Click"/>
+                            <Button x:Name="btnCategory" Content="الأقسام" Style="{StaticResource LunaButtonStyle}" Click="btnCategory_Click"/>
+
+                            <Button Content=" قائمة المنتجات" Style="{StaticResource LunaButtonStyle}" Click="Button_Click"/>
+                        </StackPanel>
+                    </Expander>
+                    <Button Content=" الموردين 🚚" Style="{StaticResource LunaButtonStyle}" Click="Button_Click_1"/>
+
+                    <Expander Header=" المخزون 📥">
+                        <StackPanel Margin="10,5,0,5">
+                            <Button Content=" إدخال مخزون" Style="{StaticResource LunaButtonStyle}" Click="btnStockIn_Click"/>
+                            <Button Content=" تسوية المخزون" 
+        Style="{StaticResource LunaButtonStyle}" 
+        Click="BtnAdjustment_Click"/>
+                        </StackPanel>
+                    </Expander>
+
+
+                    <Expander Header=" السجلات📜">
+                        <StackPanel Margin="10,5,0,5">
+                            <Button Name="btnPOSRecords" 
+        Content=" سجلات POS" 
+        Style="{StaticResource LunaButtonStyle}"
+        Click="btnDailySale_Click"/>
+                            <Button x:Name="btnSalesHistory" 
+        Content=" تاريخ المبيعات 📜" 
+        Style="{StaticResource LunaButtonStyle}" 
+        Click="btnSalesHistory_Click"
+        Margin="10" Height="45"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header=" الإعدادات⚙️">
+                        <StackPanel Margin="10,5,0,5">
+                            <Button Content="  المستخدم 👤" Style="{StaticResource LunaButtonStyle}" Click="Button_Click_2"/>
+                            <Button x:Name="btnStore" 
+        Content="  المتجر🏪" 
+        Style="{StaticResource LunaButtonStyle}" 
+        Click="btnStore_Click"/>
+                            <Button x:Name="btnBarcode" 
+        Content="  الباركود 🏷️" 
+        Style="{StaticResource LunaButtonStyle}" 
+        Click="btnBarcode_Click"/>
+                            <Button Content="تسجيل خروج 🚪" Style="{StaticResource LunaButtonStyle}" Foreground="#D32F2F" Click="Logout_Click"/>
+ 
+                        </StackPanel>
+                    </Expander>
+
+                    <Border Height="40"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="10,15,25,15">
+            <Border Background="White" CornerRadius="45">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="40" Color="#D1E8FF" Opacity="0.3"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="45,40,45,0">
+                        <TextBlock x:Name="txtPageTitle" Text="أهلاً بك 🌸 " FontSize="35" FontWeight="ExtraLight" Foreground="#FF69B4"/>
+                        <Separator Background="#FFF0F5" Margin="0,15,0,0" Height="2"/>
+                    </StackPanel>
+
+                    <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden">
+                        <Frame.Content>
+                            <StackPanel x:Name="DefaultPanel" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="🎀 يوم سعيد لك 🎀" FontSize="45" FontWeight="Thin" Foreground="#FFB6C1" HorizontalAlignment="Center"/>
+                                <Border Background="#FFF0F5" CornerRadius="20" Padding="30,15" Margin="0,20">
+                                    <TextBlock Text="يرجى اختيار قسم من القائمة اليمنى للبدء" Foreground="#AD1457" FontSize="16" FontWeight="SemiBold"/>
+                                </Border>
+                            </StackPanel>
+                        </Frame.Content>
+                    </Frame>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

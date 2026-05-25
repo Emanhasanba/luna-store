@@ -1,0 +1,86 @@
+﻿<Page x:Class="KawaiiPOS.UserAccount"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="إدارة حسابات المستخدمين - KawaiiPOS" 
+      Background="#FFF0F5" FlowDirection="RightToLeft">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#FFB6C1" CornerRadius="15" Margin="0,0,0,15" Padding="15">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🌸" FontSize="24" Margin="0,0,10,0"/>
+                <TextBlock Text="إدارة حسابات المستخدمين" FontSize="22" FontWeight="Bold" Foreground="#880E4F" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Background="White" BorderBrush="#FFC1CC" BorderThickness="2">
+
+            <TabItem Header="✨ إنشاء حساب">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="40,20" MaxWidth="500">
+                        <TextBlock Text="اسمكِ في النظام (كود الدخول) :" Foreground="#880E4F" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="txtUsername" Height="35" BorderBrush="#FFC1CC" VerticalContentAlignment="Center" Padding="5,0"/>
+
+                        <TextBlock Text="كلمة المرور :" Foreground="#880E4F" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <PasswordBox x:Name="txtPass" Height="35" BorderBrush="#FFC1CC" VerticalContentAlignment="Center"/>
+
+                        <TextBlock Text="تأكيد كلمة المرور :" Foreground="#880E4F" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <PasswordBox x:Name="txtRePass" Height="35" BorderBrush="#FFC1CC" VerticalContentAlignment="Center"/>
+
+                        <TextBlock Text="الصلاحية :" Foreground="#880E4F" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <ComboBox x:Name="cbRole" Height="35" BorderBrush="#FFC1CC">
+                            <ComboBoxItem Content="مدير النظام"/>
+                            <ComboBoxItem Content="كاشير"/>
+                        </ComboBox>
+
+                        <TextBlock Text="اسمكِ الكامل (للفواتير) :" Foreground="#880E4F" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="txtFullName" Height="35" BorderBrush="#FFC1CC" VerticalContentAlignment="Center" Padding="5,0"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,25,0,0">
+                            <Button Content="حفظ ✨" Width="100" Height="40" Background="#FFB6C1" Foreground="#880E4F" FontWeight="Bold" Margin="0,0,10,0" Click="Button_Click"/>
+                            <Button Content="إلغاء" Width="100" Height="40" Background="#FCE4EC" Foreground="#AD1457" Click="Button_Click_1"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="🔄 تغيير كلمة المرور">
+                <StackPanel Margin="40,20" MaxWidth="500">
+                    <TextBlock Text="المستخدم المختار حالياً :" Foreground="#880E4F" FontWeight="Bold" Margin="0,10,0,5"/>
+                    <TextBox x:Name="txtChangeUser" Height="35" BorderBrush="#FFC1CC" VerticalContentAlignment="Center" Background="#F5F5F5" IsReadOnly="True"/>
+
+                    <TextBlock Text="كلمة المرور الجديدة :" Foreground="#880E4F" FontWeight="Bold" Margin="0,15,0,5"/>
+                    <PasswordBox x:Name="txtNewPass" Height="35" BorderBrush="#FFC1CC"/>
+
+                    <TextBlock Text="تأكيد الكلمة الجديدة :" Foreground="#880E4F" FontWeight="Bold" Margin="0,15,0,5"/>
+                    <PasswordBox x:Name="txtReTypeNewPass" Height="35" BorderBrush="#FFC1CC"/>
+
+                    <Button Content="تحديث الآن 🌸" Width="150" Height="40" Background="#FFB6C1" Foreground="#880E4F" FontWeight="Bold" Margin="0,25,0,0" Click="btnUpdatePass_Click"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="🔒 تنشيط / تعطيل الحساب">
+                <StackPanel Margin="40,30" MaxWidth="500">
+                    <TextBlock Text="اختر الحساب المطلوب من القائمة :" Foreground="#880E4F" FontWeight="Bold" Margin="0,10,0,5"/>
+                    <ComboBox x:Name="cbUserStatus" Height="35" BorderBrush="#FFC1CC" Margin="0,0,0,20" SelectionChanged="cbUserStatus_SelectionChanged"/>
+
+                    <Border Background="#FFF9FA" CornerRadius="10" Padding="15" BorderBrush="#FFC1CC" BorderThickness="1">
+                        <CheckBox x:Name="chkActive" 
+                                  Content="الحساب نشط حالياً ✨" 
+                                  Foreground="#AD1457" 
+                                  FontWeight="SemiBold" 
+                                  IsChecked="True"
+                                  Checked="chkActive_Checked" 
+                                  Unchecked="chkActive_Unchecked"/>
+                    </Border>
+
+                    <Button Content="حفظ حالة الحساب" Width="150" Height="40" Background="#FFB6C1" Foreground="#880E4F" FontWeight="Bold" Margin="0,25,0,0" Click="btnSaveStatus_Click"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>

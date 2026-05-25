@@ -1,0 +1,80 @@
+﻿<Page x:Class="KawaiiPOS.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="لوحة التحكم" Background="#FFF0F3"
+      Loaded="Page_Loaded">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock x:Name="txtStoreHeader" Text="لوحة تحكم متجر لونا 🌸" FontSize="30" FontWeight="ExtraBold" Foreground="#880E4F" HorizontalAlignment="Right"/>
+            <Separator Background="#F06292" Margin="0,10,0,0" Height="2" Width="220" HorizontalAlignment="Right"/>
+        </StackPanel>
+
+        <UniformGrid Grid.Row="1" Columns="2" Rows="2">
+            <Border Margin="15" CornerRadius="20" Background="White">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.12"/>
+                </Border.Effect>
+                <Grid>
+                    <Border Width="10" Background="#C2185B" HorizontalAlignment="Right" CornerRadius="0,20,20,0"/>
+                    <StackPanel Margin="10,10,25,10" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock Text="مبيعات اليوم" FontSize="16" FontWeight="Bold" Foreground="#616161" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="txtDailySales" Text="0.00" FontSize="44" FontWeight="Bold" Foreground="#880E4F" Margin="0,10" HorizontalAlignment="Right"/>
+                        <TextBlock Text="ليرة سورية" FontSize="13" Foreground="#C2185B" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                    <TextBlock Text="💰" FontSize="55" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="20,0,0,20" Opacity="0.15"/>
+                </Grid>
+            </Border>
+
+            <Border Margin="15" CornerRadius="20" Background="White">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.12"/>
+                </Border.Effect>
+                <Grid>
+                    <Border Width="10" Background="#E64A19" HorizontalAlignment="Right" CornerRadius="0,20,20,0"/>
+                    <StackPanel Margin="10,10,25,10" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock Text="  منتجات على وشك النفاد" FontSize="16" FontWeight="Bold" Foreground="#616161" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="txtCritical" Text="0" FontSize="44" FontWeight="Bold" Foreground="#BF360C" Margin="0,10" HorizontalAlignment="Right"/>
+                        <TextBlock Text="تحتاج لطلب جديد فوراً" FontSize="13" Foreground="#E64A19" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                    <TextBlock Text="⚠️" FontSize="55" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="20,0,0,20" Opacity="0.15"/>
+                </Grid>
+            </Border>
+
+            <Border Margin="15" CornerRadius="20" Background="White">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.12"/>
+                </Border.Effect>
+                <Grid>
+                    <Border Width="10" Background="#0288D1" HorizontalAlignment="Right" CornerRadius="0,20,20,0"/>
+                    <StackPanel Margin="10,10,25,10" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock Text="إجمالي المنتحات " FontSize="16" FontWeight="Bold" Foreground="#616161" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="txtTotalProduct" Text="0" FontSize="44" FontWeight="Bold" Foreground="#01579B" Margin="0,10" HorizontalAlignment="Right"/>
+                        <TextBlock Text="منتج مسجل بالمتجر" FontSize="13" Foreground="#0288D1" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                    <TextBlock Text="📦" FontSize="55" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="20,0,0,20" Opacity="0.15"/>
+                </Grid>
+            </Border>
+
+            <Border Margin="15" CornerRadius="20" Background="White">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.12"/>
+                </Border.Effect>
+                <Grid>
+                    <Border Width="10" Background="#689F38" HorizontalAlignment="Right" CornerRadius="0,20,20,0"/>
+                    <StackPanel Margin="10,10,25,10" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock Text="قطع المخزون الكلية" FontSize="16" FontWeight="Bold" Foreground="#616161" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="txtStock" Text="0" FontSize="44" FontWeight="Bold" Foreground="#33691E" Margin="0,10" HorizontalAlignment="Right"/>
+                        <TextBlock Text="إجمالي القطع في المستودع" FontSize="13" Foreground="#689F38" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                    <TextBlock Text="✨" FontSize="55" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="20,0,0,20" Opacity="0.15"/>
+                </Grid>
+            </Border>
+        </UniformGrid>
+    </Grid>
+</Page>

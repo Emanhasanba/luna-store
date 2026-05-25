@@ -1,0 +1,91 @@
+﻿<Window x:Class="KawaiiPOS.Tax"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="نظام لونا - إدارة الضرائب ✨" Height="500" Width="800"
+        Background="#FFF5F8" FlowDirection="RightToLeft" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="LunaCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Margin" Value="20"/>
+            <Setter Property="Padding" Value="25"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="15" Opacity="0.1" ShadowDepth="2" Color="#FFB6C1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LunaInput" TargetType="TextBox">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="BorderBrush" Value="#FFC1D6"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Margin" Value="0,5,0,20"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="400"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="1" Style="{StaticResource LunaCard}">
+            <StackPanel>
+                <TextBlock Text="تطبيق الضريبة الذكية 🧾" FontWeight="Bold" Foreground="#FF1493" FontSize="20" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+                <TextBlock Text="السعر قبل الضريبة:" Foreground="#AD1457" FontSize="14" FontWeight="SemiBold"/>
+                <TextBox x:Name="txtBeforeTax" Style="{StaticResource LunaInput}" IsReadOnly="True" Background="#FDFDFD" Foreground="#880E4F"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock Text="النسبة (%)" Foreground="#AD1457" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBox x:Name="txtTaxPercent" Style="{StaticResource LunaInput}" TextChanged="CalculateTax" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="#FF1493"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                        <TextBlock Text="مبلغ الضريبة" Foreground="#AD1457" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBox x:Name="txtTaxAmount" Style="{StaticResource LunaInput}" IsReadOnly="True" Background="#FDFDFD" HorizontalContentAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="رقم العملية الداخلي (ID):" Foreground="#AD1457" FontSize="12" Opacity="0.7"/>
+                <TextBox x:Name="txtId" Style="{StaticResource LunaInput}" Height="35" IsReadOnly="True" Opacity="0.5" FontSize="12"/>
+
+                <TextBox x:Name="txtTransNo" Visibility="Collapsed"/>
+
+                <Button x:Name="btnSave" Content="اعتماد الضريبة وحفظ ✨" Background="#FF1493" Foreground="White" Height="55" FontWeight="Bold" FontSize="18" Click="btnSave_Click" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="15"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="0" Style="{StaticResource LunaCard}" Background="#FFE4E1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Image Source="https://cdn-icons-png.flaticon.com/512/3135/3135706.png" Width="60" Height="60" Margin="0,0,0,20" Opacity="0.8"/>
+                <TextBlock Text="الإجمالي شامل الضريبة ✨" Foreground="#AD1457" FontSize="20" HorizontalAlignment="Center" FontWeight="Medium"/>
+                <StackPanel Orientation="Horizontal" Margin="0,15">
+                    <TextBlock x:Name="lblGrandTotal" Text="0" FontSize="70" FontWeight="Black" Foreground="#C2185B"/>
+                    <TextBlock Text=" ل.س" FontSize="24" VerticalAlignment="Bottom" Margin="10,0,0,20" Foreground="#C2185B" FontWeight="Bold"/>
+                </StackPanel>
+                <Border Background="#FF69B4" CornerRadius="10" Padding="15,5">
+                    <TextBlock Text="  نظام الضرائب 🌸" Foreground="White" FontSize="12" FontWeight="Bold"/>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
